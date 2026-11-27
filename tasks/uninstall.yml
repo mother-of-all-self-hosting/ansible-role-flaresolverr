@@ -26,7 +26,7 @@
         state: absent
 
     - name: Ensure FlareSolverr container network does not exist
-      when: flaresolverr_container_network_deletion_enabled
+      when: flaresolverr_container_network_deletion_enabled and flaresolverr_container_network != 'host'
       block:
         - name: Ensure FlareSolverr container network does not exist via community.docker.docker_network
           when: devture_systemd_docker_base_container_network_creation_method == 'ansible-module'

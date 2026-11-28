@@ -43,6 +43,7 @@
               {{ flaresolverr_container_network }}
           register: flaresolverr_network_deletion_result
           changed_when: flaresolverr_container_network in flaresolverr_network_deletion_result.stdout
+          failed_when: flaresolverr_network_deletion_result.rc != 0 and 'not found' not in flaresolverr_network_deletion_result.stderr
 
     - name: Ensure FlareSolverr path does not exist
       ansible.builtin.file:

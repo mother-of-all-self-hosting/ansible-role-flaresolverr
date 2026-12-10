@@ -31,6 +31,8 @@
 
     flaresolverr_verify_volume_marker: molecule-additional-volume-marker
 
+    flaresolverr_verify_timezone_abbreviation: JST
+
     flaresolverr_verify_units:
       - flaresolverr.service
 
@@ -130,10 +132,10 @@
 
         - name: Assert the timezone from the role's env file is in force
           ansible.builtin.assert:
-            that: flaresolverr_verify_timezone.stdout | trim == 'JST'
+            that: flaresolverr_verify_timezone.stdout | trim == flaresolverr_verify_timezone_abbreviation
             fail_msg: >-
               The container's timezone is {{ flaresolverr_verify_timezone.stdout | trim }},
-              not the JST that flaresolverr_environment_variables_tz asks for
+              not the {{ flaresolverr_verify_timezone_abbreviation }} that flaresolverr_environment_variables_tz asks for
             success_msg: "The container runs in the timezone the role configured"
 
         # Nothing answers on 8291 unless PORT from the role's env file arrived: an

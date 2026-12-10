@@ -26,6 +26,13 @@
     - flaresolverr_uid
     - flaresolverr_gid
 
+- name: Fail if FlareSolverr architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ flaresolverr_architecture }}`) which is not currently supported.
+      This FlareSolverr role also does not support self-building yet, so it's not possible to make use of it.
+  when: "flaresolverr_architecture not in ['amd64', 'arm32', 'arm64', 'i386']"
+
 - name: Run if Traefik is enabled
   when: flaresolverr_container_labels_traefik_enabled | bool
   block:
